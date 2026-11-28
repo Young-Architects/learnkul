@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-ink-100 antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    @apply bg-gold-400 text-ink-950;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-400;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0d0c0b; }
+  ::-webkit-scrollbar-thumb { background: #332f29; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #4a453d; }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply relative py-20 sm:py-28;
+  }
+  /* Surfaces: flat panels separated by hairlines, radius scales with importance */
+  .glass {
+    @apply border border-ink-600 bg-ink-800;
+  }
+  .card {
+    @apply relative rounded-xl border border-ink-600 bg-ink-800 transition-colors duration-200;
+  }
+  .card-hover {
+    @apply hover:border-gold-400/60;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-ink-600 bg-ink-900 px-2.5 py-1 text-xs text-ink-200;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-gold-400 text-ink-950 hover:bg-gold-300 active:translate-y-px;
+  }
+  .btn-ghost {
+    @apply btn border border-ink-500 text-ink-100 hover:border-gold-400 hover:text-gold-300;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-600 bg-ink-900 px-4 py-3 text-sm text-ink-100 placeholder:text-ink-400 transition focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-400/25;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-medium text-gold-300;
+  }
+  .heading-xl {
+    @apply font-display text-[2.6rem] font-extrabold leading-[0.98] tracking-tight sm:text-7xl lg:text-[5.5rem];
+  }
+  .heading-lg {
+    @apply font-display text-3xl font-bold leading-[1.05] tracking-tight sm:text-5xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
